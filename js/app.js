@@ -1,6 +1,6 @@
 "use strict";
 
-console.log("P09 JavaScript aktif");
+console.log("P10 JavaScript aktif");
 
 const produkUmkm = [
   {
@@ -33,14 +33,16 @@ const produkUmkm = [
   },
 ];
 
-const formatRupiah = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
+function formatRupiah(nilai) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(nilai);
+}
 
 function statusStok(stok) {
-  if (stok === 0) {
+  if (stok <= 0) {
     return { label: "Habis", className: "empty" };
   }
   if (stok <= 5) {
@@ -49,56 +51,48 @@ function statusStok(stok) {
   return { label: "Tersedia", className: "" };
 }
 
-function labelKategori(kategori) {
-  switch (kategori) {
-    case "Kopi":
-      return "Produk kopi pilihan";
-    case "Bundling":
-      return "Paket hemat";
-    default:
-      return "Produk UMKM";
-  }
+function buatKartuProduk(produk) {
+  const status = statusStok(produk.stok);
+  const badgeUnggulan = produk.unggulan
+    ? '<span class="product-badge">Unggulan</span>'
+    : "";
+
+  return `
+    <article class="js-product-card">
+      ${badgeUnggulan}
+      <h3>${produk.nama}</h3>
+      <p class="category-note">${produk.kategori}</p>
+      <p class="price">${formatRupiah(produk.harga)}</p>
+      <span class="stock-badge ${status.className}">${status.label}</span>
+      <p class="order-note">${produk.stok > 0 ? "Siap dipesan" : "Hubungi admin"}</p>
+    </article>
+  `;
 }
 
 function renderProduk() {
   const grid = document.querySelector("#produk-dinamis");
   const ringkasan = document.querySelector("#produk-ringkasan");
+  const unggulan = document.querySelector("#produk-unggulan");
 
-  if (!grid || !ringkasan) {
+  if (!grid || !ringkasan || !unggulan) {
     return;
   }
 
-  let jumlahTersedia = 0;
-  let markup = "";
+  const produkTersedia = produkUmkm.filter((produk) => produk.stok > 0);
+  const produkUnggulan = produkUmkm.find((produk) => produk.unggulan === true);
+  const markupProduk = produkTersedia.map(buatKartuProduk).join("");
 
-  for (const produk of produkUmkm) {
-    const status = statusStok(produk.stok);
-    const kategori = labelKategori(produk.kategori);
-    const labelAksi = produk.stok > 0 ? "Siap dipesan" : "Hubungi admin";
-    const badgeUnggulan = produk.unggulan
-      ? '<span class="product-badge">Unggulan</span>'
-      : "";
+  produkUmkm.forEach((produk) => {
+    console.log("Debug stok produk:", produk.nama, "stok:", produk.stok);
+  });
 
-    if (produk.stok > 0) {
-      jumlahTersedia += 1;
-    }
+  grid.innerHTML = markupProduk;
+  ringkasan.textContent = `${produkTersedia.length} produk tersedia dari ${produkUmkm.length} data.`;
+  unggulan.textContent = produkUnggulan
+    ? `Produk unggulan hari ini: ${produkUnggulan.nama}`
+    : "Belum ada produk unggulan.";
 
-    markup += `
-      <article class="js-product-card">
-        ${badgeUnggulan}
-        <h3>${produk.nama}</h3>
-        <p class="category-note">${kategori}</p>
-        <p class="price">${formatRupiah.format(produk.harga)}</p>
-        <span class="stock-badge ${status.className}">${status.label}</span>
-        <p class="order-note">${labelAksi}</p>
-      </article>
-    `;
-  }
-
-  grid.innerHTML = markup;
-  ringkasan.textContent = `${jumlahTersedia} dari ${produkUmkm.length} produk sedang tersedia.`;
+  console.table(produkUmkm);
 }
 
 document.addEventListener("DOMContentLoaded", renderProduk);
-
-console.table(produkUmkm);

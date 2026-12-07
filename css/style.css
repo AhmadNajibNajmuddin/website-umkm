@@ -682,3 +682,9 @@ fieldset label {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+#produk-unggulan {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: var(--space-1);
+}
