@@ -1,131 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Produk Kopi Nusa - Website UMKM</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
-    <header class="site-header">
-      <nav class="nav" aria-label="Navigasi utama">
-        <a class="brand" href="index.html">Kopi Nusa</a>
-        <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-controls="menu-utama" />
-        <label for="nav-toggle" class="nav-toggle-label">
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
-          <span>Menu</span>
-        </label>
-        <ul id="menu-utama" class="nav-links">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk Kopi Nusa - Website UMKM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Kopi Nusa</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
           <li><a href="index.html">Beranda</a></li>
           <li><a href="tentang.html">Tentang Kami</a></li>
-          <li><a href="produk.html" aria-current="page" class="active">Produk</a></li>
+          <li><a href="produk.html" aria-current="page">Produk</a></li>
           <li><a href="galeri.html">Galeri</a></li>
           <li><a href="kontak.html">Kontak</a></li>
-          <li><a href="index.html#kontak">Kontak Singkat</a></li>
         </ul>
       </nav>
-    </header>
-    <main id="konten" class="page">
-      <h1>Produk Kopi Nusa</h1>
-      <p>Pilih produk sesuai kebutuhan seduh harian, kantor, atau hadiah.</p>
-      
-      <figure class="media-card">
-        <img src="assets/images/packaging.jpg" width="2576" height="1438" alt="Kemasan pouch kopi putih minimalis di samping tumpukan biji kopi sangrai" />
-        <figcaption>Nikmati kemurnian rasa kopi autentik dari setiap butirnya. Terinspirasi dari tradisi seduh klasik, produk kami menghadirkan aroma yang kuat dan cita rasa mendalam yang membangkitkan semangat. Diproses dengan dedikasi untuk Anda pencinta kopi sejati yang menghargai setiap proses dari hulu hingga ke cangkir.</figcaption>
-      </figure>
+    </div>
+  </header>
 
-      <section aria-labelledby="kategori-title">
-        <h2 id="kategori-title">Kategori Produk</h2>
-        <ul>
-          <li>Paket seduh rumahan</li>
-          <li>Paket kantor mingguan</li>
-          <li>Paket tester untuk pelanggan baru</li>
-        </ul>
-      </section>
+  <main class="shell">
+    <section class="product-section" aria-labelledby="produk-title">
+      <div class="section-heading">
+        <p class="eyebrow">Katalog</p>
+        <h1 id="produk-title">Produk Kopi Nusa</h1>
+        <p class="subtitle">Pilih produk sesuai kebutuhan seduh harian, kantor, atau hadiah.</p>
+        <p id="produk-status" class="produk-status">Produk belum dimuat.</p>
+      </div>
 
-      <section aria-labelledby="produk-pilihan-title">
-        <h2 id="produk-pilihan-title">Produk Pilihan</h2>
-        <div class="product-grid">
-          <article class="product-card">
-            <span class="product-badge">Terlaris</span>
-            <h3>Kopi Tubruk Signature</h3>
-            <p>Karakter cokelat dan kacang dengan body yang kuat.</p>
-            <p class="price">Rp45.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
-            </div>
-          </article>
-          <article class="product-card">
-            <span class="product-badge">Segar</span>
-            <h3>Cold Brew Aren</h3>
-            <p>Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
-            <p class="price">Rp22.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
-            </div>
-          </article>
-          <article class="product-card">
-            <span class="product-badge">Hemat</span>
-            <h3>Paket Seduh Rumahan</h3>
-            <p>Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
-            <p class="price">Rp75.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
-            </div>
-          </article>
-        </div>
-      </section>
+      <div class="filter-bar" aria-label="Filter kategori produk">
+        <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
+        <button type="button" class="filter-button" data-filter="Kopi">Kopi</button>
+        <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
+        <button type="button" class="filter-button" data-filter="Aksesori">Aksesori</button>
+      </div>
 
-      <section class="section" aria-labelledby="produk-dinamis-title">
-        <div class="section-header">
-          <p class="eyebrow">Katalog Terbaru</p>
-          <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-          <p id="produk-ringkasan">Data produk akan dimuat melalui JavaScript.</p>
-          <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
-        </div>
-        <div id="produk-dinamis" class="js-product-grid"></div>
-      </section>
+      <div id="produk-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
 
-      <section aria-labelledby="harga-title">
-        <h2 id="harga-title">Daftar Harga</h2>
-        <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
-          <table>
-            <caption id="daftar-harga-caption">Daftar harga produk Kopi Nusa</caption>
-            <thead>
-              <tr>
-                <th scope="col">Produk</th>
-                <th scope="col">Ukuran</th>
-                <th scope="col">Harga</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Kopi Tubruk Signature</th>
-                <td>250 gram</td>
-                <td>Rp45.000</td>
-              </tr>
-              <tr>
-                <th scope="row">Cold Brew Aren</th>
-                <td>Botol 250 ml</td>
-                <td>Rp22.000</td>
-              </tr>
-              <tr>
-                <th scope="row">Paket Seduh Rumahan</th>
-                <td>250 gram + filter</td>
-                <td>Rp75.000</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <p>&copy; 2026 Kopi Nusa Pekalongan. Hak Cipta Dilindungi.</p>
-    </footer>
-  </body>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Kopi Nusa. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+</body>
 </html>
