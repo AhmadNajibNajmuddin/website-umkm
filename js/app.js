@@ -1,6 +1,6 @@
 "use strict";
 
-console.log("P11 JavaScript aktif");
+console.log("P10 JavaScript aktif");
 
 const produkUmkm = [
   {
@@ -33,8 +33,9 @@ const produkUmkm = [
   },
 ];
 
-const produkGrid = document.querySelector("#produk-grid");
-const produkStatus = document.querySelector("#produk-status");
+const produkGrid = document.querySelector("#produk-dinamis");
+const produkRingkasan = document.querySelector("#produk-ringkasan");
+const produkUnggulan = document.querySelector("#produk-unggulan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 
 function formatRupiah(nilai) {
@@ -56,8 +57,17 @@ function statusStok(stok) {
 }
 
 function buatElemenProduk(produk) {
+  const status = statusStok(produk.stok);
+
   const card = document.createElement("article");
-  card.classList.add("product-card");
+  card.classList.add("js-product-card");
+
+  if (produk.unggulan) {
+    const badge = document.createElement("span");
+    badge.classList.add("product-badge");
+    badge.textContent = "Unggulan";
+    card.append(badge);
+  }
 
   const title = document.createElement("h3");
   title.textContent = produk.nama;
@@ -71,12 +81,15 @@ function buatElemenProduk(produk) {
   price.textContent = formatRupiah(produk.harga);
 
   const stock = document.createElement("span");
-  const status = statusStok(produk.stok);
   stock.classList.add("stock-badge");
   if (status.className) {
     stock.classList.add(status.className);
   }
   stock.textContent = status.label;
+
+  const orderNote = document.createElement("p");
+  orderNote.classList.add("order-note");
+  orderNote.textContent = produk.stok > 0 ? "Siap dipesan" : "Hubungi admin";
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
@@ -84,12 +97,10 @@ function buatElemenProduk(produk) {
   removeButton.classList.add("ghost-button");
   removeButton.addEventListener("click", () => {
     card.remove();
-    if (produkStatus) {
-      produkStatus.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
-    }
+    produkRingkasan.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
   });
 
-  card.append(title, category, price, stock, removeButton);
+  card.append(title, category, price, stock, orderNote, removeButton);
   return card;
 }
 
@@ -101,28 +112,36 @@ function buatEmptyState(kategori) {
 }
 
 function renderProduk(kategoriAktif = "Semua") {
-  if (!produkGrid || !produkStatus) {
+  if (!produkGrid || !produkRingkasan || !produkUnggulan) {
     console.warn("Target render produk tidak ditemukan.");
     return;
   }
 
-  const produkTampil = kategoriAktif === "Semua"
-    ? produkUmkm
-    : produkUmkm.filter((produk) => produk.kategori === kategoriAktif);
+  console.log("Render kategori:", kategoriAktif);
+
+  const produkTampil =
+    kategoriAktif === "Semua"
+      ? produkUmkm
+      : produkUmkm.filter((produk) => produk.kategori === kategoriAktif);
+  const produkUnggulanData = produkUmkm.find((produk) => produk.unggulan === true);
 
   produkGrid.replaceChildren();
 
   if (produkTampil.length === 0) {
     produkGrid.append(buatEmptyState(kategoriAktif));
-    produkStatus.textContent = "0 produk ditemukan.";
-    return;
+    produkRingkasan.textContent = `Kategori ${kategoriAktif}: 0 produk ditemukan dari ${produkUmkm.length} total produk.`;
+  } else {
+    produkTampil.forEach((produk) => {
+      produkGrid.append(buatElemenProduk(produk));
+    });
+    produkRingkasan.textContent = `Kategori ${kategoriAktif}: ${produkTampil.length} produk ditampilkan dari ${produkUmkm.length} total produk.`;
   }
 
-  produkTampil.forEach((produk) => {
-    produkGrid.append(buatElemenProduk(produk));
-  });
+  produkUnggulan.textContent = produkUnggulanData
+    ? `Produk unggulan hari ini: ${produkUnggulanData.nama}`
+    : "Belum ada produk unggulan.";
 
-  produkStatus.textContent = `${produkTampil.length} produk ditampilkan.`;
+  console.table(produkTampil);
 }
 
 tombolFilter.forEach((tombol) => {
@@ -132,10 +151,8 @@ tombolFilter.forEach((tombol) => {
 
     tombolFilter.forEach((item) => item.classList.remove("is-active"));
     tombolAktif.classList.add("is-active");
-
     renderProduk(kategori);
   });
 });
 
-renderProduk();
-```[cite: 5, 6]
+document.addEventListener("DOMContentLoaded", () => renderProduk());
