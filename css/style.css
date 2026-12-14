@@ -742,3 +742,82 @@ fieldset label {
   color: var(--color-primary-strong);
   background: var(--color-tint);
 }
+.field-error,
+.form-feedback {
+  max-width: none;
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+}
+
+.field-error:not(:empty)::before {
+  content: "\26A0\00a0";
+}
+
+[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+fieldset.is-invalid {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.form-feedback.success {
+  color: #166534;
+}
+
+.form-feedback:empty {
+  display: none;
+}
+
+#form-feedback {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.check-label {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+.field .check-label input {
+  width: auto;
+  margin-top: 0.35rem;
+  padding: 0;
+}
+
+.panel-preferensi {
+  padding: var(--space-3);
+  background: var(--color-tint);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.panel-preferensi h2 {
+  margin-block: 0 var(--space-1);
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+.panel-preferensi .form-actions {
+  margin-block: var(--space-2);
+}
+
+.newsletter-form {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 32rem;
+}
+
+.newsletter-form .field {
+  margin: 0;
+}
