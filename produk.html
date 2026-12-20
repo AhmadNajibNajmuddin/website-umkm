@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Kopi Nusa - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -85,6 +85,7 @@
         <div class="section-header">
           <p class="eyebrow">Katalog Terbaru</p>
           <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">Menyiapkan katalog produk...</p>
           <p id="produk-ringkasan"></p>
           <p id="produk-unggulan"></p>
         </div>

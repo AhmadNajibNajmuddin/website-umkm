@@ -821,3 +821,22 @@ fieldset.is-invalid {
 .newsletter-form .field {
   margin: 0;
 }
+/* P13 - status katalog hasil Fetch API (loading, success, error) */
+.catalog-status {
+  max-width: none;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.catalog-status.success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.catalog-status.error {
+  color: #991b1b;
+  background: #fee2e2;
+}
