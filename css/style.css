@@ -258,6 +258,7 @@ footer p {
 h1,
 h2,
 h3 {
+  font-weight: 700; /* P14: Bootstrap reboot membuat heading 500 */
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -586,9 +587,7 @@ fieldset label {
 }
 
 .js-product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--space-4);
+  /* P14: tata letak kolom kini diatur Bootstrap (.row g-4), jadi grid/gap lama dihapus */
   margin-block: var(--space-4);
 }
 
@@ -839,4 +838,82 @@ fieldset.is-invalid {
 .catalog-status.error {
   color: #991b1b;
   background: #fee2e2;
+}
+
+/* P14 - Integrasi Bootstrap 5: custom CSS dimuat setelah Bootstrap agar identitas brand tetap menang */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+}
+
+/* Konflik 1: .product-card lama punya padding sendiri, card-body Bootstrap menambah padding lagi */
+.card.product-card,
+.card.js-product-card {
+  gap: 0;
+  margin-block: 0;
+  padding: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.card .card-title {
+  padding-right: 0;
+  font-weight: 700; /* .h5 Bootstrap memberi 500 */
+  color: var(--color-text);
+}
+
+/* Konflik 2: reboot Bootstrap memindahkan <caption> ke bawah tabel */
+table {
+  caption-side: top;
+}
+
+/* Konflik 3: .btn mengatur font-weight 400, sementara tombol filter brand memakai 700 */
+.filter-button {
+  font-weight: 700;
+}
+
+/* Accordion FAQ: warna brand dan fokus tetap terlihat */
+.accordion {
+  --bs-accordion-btn-bg: var(--color-surface);
+  --bs-accordion-active-bg: var(--color-accent-soft);
+  --bs-accordion-active-color: var(--color-primary-strong);
+  --bs-accordion-border-color: var(--color-border);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgb(111 59 31 / 0.25);
+}
+
+.accordion-button {
+  color: var(--color-text);
+  font-weight: 700;
+  background: var(--color-surface);
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--color-primary-strong);
+  background: var(--color-accent-soft);
+}
+
+.accordion-button:hover {
+  color: var(--color-primary-strong);
+  background: var(--color-tint);
+}
+
+.accordion-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

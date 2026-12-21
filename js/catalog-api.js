@@ -27,73 +27,86 @@ function formatRupiah(nilai) {
 
 function statusStok(stok) {
   if (stok <= 0) {
-    return { label: "Habis", className: "empty" };
+    return { label: "Habis", className: "text-bg-danger" };
   }
   if (stok <= 5) {
-    return { label: "Stok terbatas", className: "warning" };
+    return { label: "Stok terbatas", className: "text-bg-warning" };
   }
-  return { label: "Tersedia", className: "" };
+  return { label: "Tersedia", className: "text-bg-success" };
 }
 
 function createProductCard(product) {
   const status = statusStok(product.stok);
 
-  const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  // P14: wrapper kolom Bootstrap (grid) > card > card-body
+  const column = document.createElement("article");
+  column.classList.add("col-md-6", "col-lg-4");
+
+  const card = document.createElement("div");
+  card.classList.add("card", "js-product-card", "h-100", "shadow-sm");
+
+  const body = document.createElement("div");
+  body.classList.add("card-body", "d-flex", "flex-column", "gap-2");
 
   if (product.unggulan) {
     const badge = document.createElement("span");
-    badge.classList.add("product-badge");
+    badge.classList.add("badge", "text-bg-warning", "align-self-start");
     badge.textContent = "Unggulan";
-    card.append(badge);
+    body.append(badge);
   }
 
   const title = document.createElement("h3");
+  title.classList.add("h5", "card-title");
   title.textContent = product.nama;
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
+  category.classList.add("category-note", "small", "mb-0");
   category.textContent = product.kategori;
 
   const description = document.createElement("p");
+  description.classList.add("card-text", "mb-0");
   description.textContent = product.deskripsi;
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.classList.add("price", "mb-0");
   price.textContent = formatRupiah(product.harga);
 
   const stock = document.createElement("span");
-  stock.classList.add("stock-badge");
-  if (status.className) {
-    stock.classList.add(status.className);
-  }
+  stock.classList.add("badge", status.className, "align-self-start");
   stock.textContent = status.label;
 
   const orderNote = document.createElement("p");
-  orderNote.classList.add("order-note");
+  orderNote.classList.add("order-note", "mb-0");
   orderNote.textContent = product.stok > 0 ? "Siap dipesan" : "Hubungi admin";
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.textContent = "Sembunyikan";
-  removeButton.classList.add("ghost-button");
+  removeButton.classList.add("btn", "btn-sm", "ghost-button", "mt-auto");
   removeButton.addEventListener("click", () => {
-    card.remove();
+    column.remove();
     produkRingkasan.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
   });
 
-  card.append(title, category, description, price, stock, orderNote, removeButton);
-  return card;
+  body.append(title, category, description, price, stock, orderNote, removeButton);
+  card.append(body);
+  column.append(card);
+  return column;
 }
 
 function createEmptyState() {
+  // P14: dibungkus col-12 agar tetap rapi di dalam .row Bootstrap
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("col-12");
+
   const empty = document.createElement("p");
   empty.classList.add("empty-state");
   empty.textContent =
     products.length === 0
       ? "Belum ada produk pada data JSON."
       : `Belum ada produk pada kategori ${activeCategory}.`;
-  return empty;
+  wrapper.append(empty);
+  return wrapper;
 }
 
 function renderProducts(items) {
